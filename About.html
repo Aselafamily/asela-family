@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us</title>
+  
+  <link rel="icon" type="gold.png" href="gold.png">
+  
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      background: url('images/sea.jpg') no-repeat center center fixed;
+      background-size: cover;
+      text-align: center;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /*  Unified Header + Nav */
+    h1 {
+      margin: 30px 0 10px;
+      font-size: 40px;
+      color: #fff;
+      text-align: center;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      background: rgba(0, 0, 0, 0.7);
+      padding: 13px 0;
+      border-radius: 10px;
+      margin: 20px auto;
+      max-width: 900px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1em;
+      margin: 0 20px;
+      padding: 8px 18px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover, nav a.active {
+      background: #ffcc00;
+      color: #222;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 12px;
+      color: #fff;
+    }
+
+    main h2 {
+      text-align: center;
+      font-size: 2em;
+      margin-bottom: 25px;
+      color: #222;
+    }
+
+    main p {
+      font-size: 1.1em;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    main img {
+      display: block;
+      margin: 20px auto;
+      width: 80%;
+      max-width: 600px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: opacity 1s ease-in-out;
+      opacity: 1;
+    }
+
+    .download-btn {
+      display: inline-block;
+      background: #444;
+      color: white;
+      padding: 12px 25px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.3s;
+      margin-top: 30px;
+    }
+
+    .download-btn:hover {
+      background: #ffcc00;
+      color: #222;
+      transform: translateY(-3px);
+    }
+
+    /*  Unified Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+      color: #fff;
+      background: rgba(0,0,0,0.7);
+      font-size: 0.95em;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+    }
+
+    img {
+      width: 200px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    @media screen and (max-width: 768px) {
+      main { margin: 20px; padding: 20px; }
+      h1 { font-size: 2em; }
+      main h2 { font-size: 1.5em; }
+      nav a { margin: 5px; padding: 5px 10px; font-size: 1em; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>About the Asela Family</h1>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="member.html">Member</a>
+  <a href="cv.html">CV</a>
+  <a href="dissertation.html">Dissertation</a>
+  <a href="about.html" class="active">About</a>
+</nav>
+
+<main>
+  <h2>Our Story</h2>
+
+  <img id="slideshow" src="images/slide.jpg" alt="slide">
+
+  <p>The Asela family comes from Nui Island, Tuvalu. We are a close-knit family who love sharing our traditions, culture, and experiences with friends and relatives around the world.
+
+Asela, a young man from Nui Island, is the son of Mr. Tearawaia Tataio and Mrs. Seluona Osika. He is married to Ms. Mavaega from Nanumaga, the daughter of Mr. Penani Vine and Mrs. Malelega Fialua. Together, they carry forward the spirit of unity between two islands, embracing and celebrating the rich heritage of both Nui and Nanumaga.
+
+Our family values respect, love, and support. Each member brings something unique from wisdom and guidance to energy and creativity. We enjoy celebrating our culture, trying new foods, and exploring beautiful places together.
+
+We also honor our ancestors and pass down family stories, songs, and dances to the younger generation. These traditions keep our heritage alive and strengthen our bond as a family.</p>
+
+  <p style="text-align:center;">
+    <a href="documents/Asela.docx" download class="download-btn">Download Full Family Story</a>
+  </p>
+</main>
+
+<footer>
+  <p>© 2025 The Asela Family | Built with </p>
+</footer>
+
+<script>
+  const images = [
+    'images/slide.jpg',
+    'images/sasa.jpg'
+  ];
+
+  let index = 0;
+  const slideshow = document.getElementById('slideshow');
+
+  function nextImage() {
+    slideshow.style.opacity = 0;
+    setTimeout(() => {
+      index = (index + 1) % images.length;
+      slideshow.src = images[index];
+      slideshow.style.opacity = 1;
+    }, 500);
+  }
+
+  setInterval(nextImage, 3000);
+</script>
+
+</body>
+</html>
